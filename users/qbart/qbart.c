@@ -12,34 +12,32 @@ qk_tap_dance_action_t tap_dance_actions[] = {
 };
 
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
-    switch (keycode) {
-        case KX_GO_ASSIGN:
-            if (record->event.pressed) {
+    if (record->event.pressed) {
+        switch (keycode) {
+            case KX_GO_ASSIGN:
                 // go assign operator
                 SEND_STRING(":=");
-            }
-            break;
-        case KX_GO_CHAN:
-            if (record->event.pressed) {
+                break;
+
+            case KX_GO_CHAN:
                 // go chan operator
                 SEND_STRING("<-");
-            }
-            break;
-        case KX_CXX_ARROW:
-            if (record->event.pressed) {
-                // fast c++ deref
+                break;
+
+            case KX_CXX_ARROW:
+                // c++ deref operator
                 SEND_STRING("->");
-            }
-            break;
-        case KX_GOLANG:
-            if (!record->event.pressed) {
+                break;
+
+            case KX_GOLANG:
                 // switch to workspace 1 -> open new tab -> type prefix to search for
                 SEND_STRING(SS_LWIN("1") SS_DELAY(200) SS_LCTL("t") "golang ");
-            }
-            break;
+                break;
+        }
     }
+
     return true;
-};
+}
 
 void process_combo_event(uint16_t combo_index, bool pressed) {
     switch (combo_index) {}
