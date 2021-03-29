@@ -6,9 +6,10 @@ const uint16_t PROGMEM jk_combo[] = {KC_J, KC_K, COMBO_END};
 combo_t key_combos[COMBO_COUNT] = {[JK_TO_ESC] = COMBO(jk_combo, KC_ESC)};
 
 qk_tap_dance_action_t tap_dance_actions[] = {
-    [_WIN]  = ACTION_TAP_DANCE_DOUBLE(KC_LGUI, LGUI(KC_TAB)),
-    [_LBRC] = ACTION_TAP_DANCE_DOUBLE(KC_LBRC, KC_LCBR),
-    [_RBRC] = ACTION_TAP_DANCE_DOUBLE(KC_RBRC, KC_RCBR),
+    [_WIN]      = ACTION_TAP_DANCE_DOUBLE(KC_LGUI, LGUI(KC_TAB)),
+    [_DLR_ZERO] = ACTION_TAP_DANCE_DOUBLE(KC_DLR, KC_0),
+    [_LBRC]     = ACTION_TAP_DANCE_DOUBLE(KC_LBRC, KC_LCBR),
+    [_RBRC]     = ACTION_TAP_DANCE_DOUBLE(KC_RBRC, KC_RCBR),
 };
 
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
@@ -78,16 +79,16 @@ void rgb_matrix_indicators_advanced_user(uint8_t led_min, uint8_t led_max) {
         for (uint8_t i = 0; i < DRIVER_LED_TOTAL; ++i) {
             rgb_matrix_set_color(i, 0x00, 0x00, 0x00);
         }
-        rgb_matrix_set_color(27, 0x00, 0xFF, 0xFF); // g
-        rgb_matrix_set_color(54, 0xFF, 0xFF, 0xFF); // ,<
-        rgb_matrix_set_color(49, 0xFF, 0xFF, 0xFF); // .>
-        rgb_matrix_set_color(38, 0x00, 0xFF, 0x00); // <=>
-        rgb_matrix_set_color(18, 0xFF, 0x5E, 0x00); // c
-        rgb_matrix_set_color(50, 0x00, 0xFF, 0x00); // ->
-        rgb_matrix_set_color(55, 0x00, 0xFF, 0xFF); // <-
+        rgb_matrix_set_color(27, 0x00, 0xFF, 0xFF);  // g
+        rgb_matrix_set_color(54, 0xFF, 0xFF, 0xFF);  // ,<
+        rgb_matrix_set_color(49, 0xFF, 0xFF, 0xFF);  // .>
+        rgb_matrix_set_color(38, 0x00, 0xFF, 0x00);  // <=>
+        rgb_matrix_set_color(18, 0xFF, 0x5E, 0x00);  // c
+        rgb_matrix_set_color(50, 0x00, 0xFF, 0x00);  // ->
+        rgb_matrix_set_color(55, 0x00, 0xFF, 0xFF);  // <-
 
         // layer buttons
-        rgb_matrix_set_color(40, 0xFF, 0x00, 0x00); // back to layer
+        rgb_matrix_set_color(40, 0xFF, 0x00, 0x00);  // back to layer
     } else {
         for (uint8_t i = 0; i < DRIVER_LED_TOTAL; ++i) {
             /* rgb_matrix_set_color(i, 0x19, 0xbd, 0x9b); */

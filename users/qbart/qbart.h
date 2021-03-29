@@ -13,6 +13,7 @@ enum my_layers {
 
 enum tap_dance {
     _WIN,
+    _DLR_ZERO,
     _LBRC,
     _RBRC,
 };
