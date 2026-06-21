@@ -19,10 +19,9 @@ enum tap_dance {
 };
 
 enum custom_keys {
-    KX_GOLANG = SAFE_RANGE,
+    KX_NULL = SAFE_RANGE,
     KX_CXX_ARROW,
     KX_GO_CHAN,
-    KX_CLIPBOARD,
     KX_GTEQ,
     KX_LTEQ,
     KX_SPACESHIP,
