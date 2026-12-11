@@ -3,9 +3,9 @@
 
 const uint16_t PROGMEM jk_combo[] = {KC_J, KC_K, COMBO_END};
 
-combo_t key_combos[COMBO_COUNT] = {[JK_TO_ESC] = COMBO(jk_combo, KC_ESC)};
+combo_t key_combos[] = {[JK_TO_ESC] = COMBO(jk_combo, KC_ESC)};
 
-qk_tap_dance_action_t tap_dance_actions[] = {
+tap_dance_action_t tap_dance_actions[] = {
     [_WIN]      = ACTION_TAP_DANCE_DOUBLE(KC_LGUI, LGUI(KC_TAB)),
     [_DLR_ZERO] = ACTION_TAP_DANCE_DOUBLE(KC_DLR, KC_0),
     [_LBRC]     = ACTION_TAP_DANCE_DOUBLE(KC_LBRC, KC_LCBR),

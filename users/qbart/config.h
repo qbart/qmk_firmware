@@ -1,6 +1,5 @@
 #pragma once
 
-#define IGNORE_MOD_TAP_INTERRUPT
 #define TAPPING_TERM 200
 
 #undef MOUSEKEY_TIME_TO_MAX
@@ -22,7 +21,6 @@
 
 #define ONESHOT_TAP_TOGGLE 5 /* Tapping this number of times holds the key until tapped once again. */
 
-#define COMBO_COUNT 1
 
 #ifdef RGB_MATRIX_ENABLE
 #    define RGB_MATRIX_STARTUP_MODE RGB_MATRIX_SOLID_COLOR
